@@ -606,16 +606,6 @@ entities.KoseiHelper/CounterBarController.attributes.description.flag=The bar wi
 entities.KoseiHelper/CounterBarController.attributes.description.outline=Whether the bar should render a black outline or not.
 entities.KoseiHelper/CounterBarController.attributes.description.reverse=Whether the bar should render backwards (from right to left).
 
-# Fall Damage Controller
-#entities.KoseiHelper/FallDamageController.placements.name.FallDamageController=Fall Damage Controller
-#entities.KoseiHelper/FallDamageController.placements.description.FallDamageController=The player will lose a certain amount of health when falling too fast, and die when the health is 0.
-#entities.KoseiHelper/FallDamageController.attributes.description.terminalSpeed=The maximum speed that is normally reached through gravity when there is no wind, fastfalling, etc.\nNot recommended to change unless you are using Extended Variants or something.
-#entities.KoseiHelper/FallDamageController.attributes.description.fallTimeThreshold=The falling time required so the fall damage can be triggered.\nThis timer is reset if you're in the air but not falling (e.g. climbing, dashing horizontally...).
-#entities.KoseiHelper/FallDamageController.attributes.description.fallDamageThreshold=The speed required so the fall damage can be triggered.
-#entities.KoseiHelper/FallDamageController.attributes.description.fallDamageAmount=The base amount of damage that the player will take after the fall.\nThis value will scale if the speed when touching the ground is bigger than the terminal speed. 
-#entities.KoseiHelper/FallDamageController.attributes.description.playerHealth=The amount of health that the player has.\n(This is a Session Slider called koseiHelper_health so you can display it with a Slider Bar if you want)
-#entities.KoseiHelper/FallDamageController.attributes.description.persistent=If the controller should persist across rooms.
-
 # Custom Wire
 entities.KoseiHelper/CustomWire.placements.name.CustomWire=Custom Wire
 entities.KoseiHelper/CustomWire.placements.description.CustomWire=Decorative wires, compatible with wind and optionally attached, supporting visual customization options and flags.
@@ -1043,10 +1033,6 @@ entities.KoseiHelper/TheoPetController.attributes.description.minDistanceY=The m
 entities.KoseiHelper/TheoPetController.attributes.description.flag=Flag required for the controller to be active.\nLeave empty for no required flag.
 entities.KoseiHelper/TheoPetController.attributes.description.invertFlag=Inverts the flag requirement.\nDoes nothing if "Flag" is empty.
 
-# Top Down View Controller
-#entities.KoseiHelper/TopDownViewController.placements.name.TopDownViewController=Top Down View Controller
-#entities.KoseiHelper/TopDownViewController.placements.description.Top Down View Controller=This controller allows the player to move similarly to top-down view RPGs.
-
 # Sleepy Controller
 entities.KoseiHelper/SleepyController.placements.name.SleepyController=Sleepy Controller
 entities.KoseiHelper/SleepyController.placements.description.SleepyController=Similarly to the Hiccup variant, this makes the player to sleep on random intervals.\nNot compatible with skinmods.
@@ -1268,13 +1254,13 @@ entities.KoseiHelper/NemesisZipMover.attributes.description.drawBlackBorder=Whet
 
 #CROSSOVER COLLAB
 
-#PREVENT DUCK TRIGGER
+#Prevent Duck Trigger
 triggers.KoseiHelper/PreventDuckTrigger.placements.name.PreventDuckTrigger=Prevent Duck Trigger (Crossover)
 triggers.KoseiHelper/PreventDuckTrigger.placements.description.PreventDuckTrigger=Makes the player unable to crouch.\nSome consequences: wavedashes/hypers are replaced by supers, and demos are replaced by dashes.
 triggers.KoseiHelper/PreventDuckTrigger.attributes.description.mode=Whether the player will forcefully uncrouch when they enter or exit the trigger, or always while inside.
 triggers.KoseiHelper/PreventDuckTrigger.attributes.description.flag=The trigger will only have effect if the flag specified is true.\nLeave empty for no flag required.
 
-#FORCE FACING DIRECTION TRIGGER
+#Force Facing Direction Trigger
 triggers.KoseiHelper/ForceFacingDirectionTrigger.placements.name.ForceFacingDirectionTrigger=Force Facing Direction Trigger (Crossover)
 triggers.KoseiHelper/ForceFacingDirectionTrigger.placements.description.ForceFacingDirectionTrigger=Forces the player to look in the direction they are moving.
 triggers.KoseiHelper/ForceFacingDirectionTrigger.attributes.description.mode=Whether the player will forcefully face the moving direction when they enter or exit the trigger, or always while inside.
@@ -1282,8 +1268,6 @@ triggers.KoseiHelper/ForceFacingDirectionTrigger.attributes.description.flag=The
 triggers.KoseiHelper/ForceFacingDirectionTrigger.attributes.description.speedThreshold=The facing direction will be forced only if the player has at least this speed.
 triggers.KoseiHelper/ForceFacingDirectionTrigger.attributes.description.noSpeedRequired=If this is true, no Speed Threshold will be required.
 triggers.KoseiHelper/ForceFacingDirectionTrigger.attributes.description.flagValue=Whether the flag specified should be true or false.
-
-
 
 #Force Throw Trigger
 triggers.KoseiHelper/ForceThrowTrigger.placements.name.ForceThrowTrigger=Force Throw Trigger
@@ -1578,19 +1562,6 @@ triggers.KoseiHelper/NemesisGunInteractions.attributes.description.moveSwapBlock
 triggers.KoseiHelper/NemesisGunInteractions.attributes.description.collideWithPlatforms=Whether bullets should collide with platform entities (jumpthrus, clouds, etc) in the correct direction.\nSideways jumpthrus and upside down ones from Helping Hand are supported.
 triggers.KoseiHelper/NemesisGunInteractions.attributes.description.moveMovingBlocks=Whether bullets can make moving blocks to start moving.
 triggers.KoseiHelper/NemesisGunInteractions.attributes.description.dashOnKevins=Whether bullets can attack kevins on their sides.
-
-# Procedural Generator Trigger
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.placements.name.ProceduralGeneratorTrigger=Procedural Generator Trigger
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.placements.description.ProceduralGeneratorTrigger=Outputs randomized tiles in the console when entered.
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.density=Controls the probability of placing a tile when noise exceeds the threshold (higher = more tiles).
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.noiseScale=Sets the base frequency of the Perlin noise (lower = larger, smoother structures).
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.noiseThreshold=Minimum noise value required to consider placing a tile.
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.octaves=Number of layers of noise used for detail (higher = more detailed noise).
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.persistence=How much each successive octave contributes to the overall noise (lower = smoother).
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.lacunarity=How much the frequency increases with each octave (lower = less variation/detail).
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.sizeX=Width of the area to apply the procedural generation.
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.sizeY=Height of the area to apply the procedural generation.
-# triggers.KoseiHelper/ProceduralGeneratorTrigger.attributes.description.tileChars=string of tileset ids to randomly select from when placing new tiles.
 
 # Multinode Camera Trigger
 triggers.KoseiHelper/MultinodeCameraTrigger.placements.name.MultinodeCameraTrigger=Multinode Camera Trigger
