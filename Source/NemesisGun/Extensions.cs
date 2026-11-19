@@ -22,6 +22,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
         public static string gunTexture = "objects/KoseiHelper/Guns/NemesisGun";
         public static string bulletTexture = "objects/KoseiHelper/Guns/Bullets/Invisible";
         public static string customParticleTexture = "particles/KoseiHelper/star";
+        public static string ammoTexture = "particles/KoseiHelper/star"; // wip (currently unused)
         public static int bulletWidth = 6, bulletHeight = 6, bulletXOffset, bulletYOffset;
         public static bool particleDoesntRotate;
         public static bool forceGrabButton = false;

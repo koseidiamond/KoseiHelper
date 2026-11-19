@@ -34,4 +34,8 @@ public class KoseiHelperModuleSession : EverestModuleSession
     public bool counterRefillWhenUsed = false;
 
     public bool oobClimbFix { get; set; } = false;
+
+    // Nemesis Gun wip shit (currently unused)
+    public bool infiniteAmmo {get; set; } = false;
+    public bool reloadAmmoOnRespawn { get; set; } = true;
 }
