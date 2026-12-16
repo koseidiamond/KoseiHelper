@@ -28,6 +28,7 @@ public class ShatterDashBlock : Solid
     private string flagSet;
     private bool destroyStaticMovers;
     private bool verticalSpeed;
+    private int debrisReduction;
     private Color tint;
     private enum SubstractSpeedMode
     {
@@ -65,6 +66,7 @@ public class ShatterDashBlock : Solid
         flagSet = data.Attr("flagSet", "");
         destroyStaticMovers = data.Bool("destroyStaticMovers", false);
         tint = KoseiHelperUtils.ParseHexColor(data.Values.TryGetValue("tint", out object c1) ? c1.ToString() : null, Color.White);
+        debrisReduction = data.Int("debrisReduction", 1);
         OnDashCollide = OnDashed;
         SurfaceSoundIndex = SurfaceIndex.TileToIndex[tileType];
     }
@@ -129,17 +131,25 @@ public class ShatterDashBlock : Solid
                 Audio.Play(SFX.game_gen_wallbreak_stone, Position);
             }
         }
-        for (int i = 0; (float)i < base.Width / 8f; i++)
+        if (debrisReduction < 100) // arbitrary number but it's in the tooltip
         {
-            for (int j = 0; (float)j < base.Height / 8f; j++)
+            int debrisLoop = Math.Max(1, debrisReduction); // so it doesn't get stuck if someone somehow sets it to <= 0
+            int columns = (int)Math.Ceiling(base.Width / 8f / debrisLoop);
+            int rows = (int)Math.Ceiling(base.Height / 8f / debrisLoop);
+            Vector2 offset = new Vector2((base.Width - (columns - 1) * debrisLoop * 8) / 2f - 4, (base.Height - (rows - 1) * debrisLoop * 8) / 2f - 4);
+            for (int i = 0; (float)i < base.Width / 8f; i += debrisLoop)
             {
-                if (tint != Color.White)
+                for (int j = 0; (float)j < base.Height / 8f; j += debrisLoop)
                 {
-                    CustomDebris debris = Engine.Pooler.Create<CustomDebris>().Init(Position + new Vector2(4 + i * 8, 4 + j * 8), tileType, playDebrisSound).BlastFrom(player.Center).SetTint(tint);
-                    base.Scene.Add(debris);
+                    Vector2 debrisPosition = Position + new Vector2(4 + i * 8, 4 + j * 8) + offset;
+                    if (tint != Color.White)
+                    {
+                        CustomDebris debris = Engine.Pooler.Create<CustomDebris>().Init(debrisPosition, tileType, playDebrisSound).BlastFrom(player.Center).SetTint(tint);
+                        base.Scene.Add(debris);
+                    }
+                    else
+                        base.Scene.Add(Engine.Pooler.Create<Debris>().Init(debrisPosition, tileType, playDebrisSound).BlastFrom(player.Center));
                 }
-                else
-                    base.Scene.Add(Engine.Pooler.Create<Debris>().Init(Position + new Vector2(4 + i * 8, 4 + j * 8), tileType, playDebrisSound).BlastFrom(player.Center));
             }
         }
 

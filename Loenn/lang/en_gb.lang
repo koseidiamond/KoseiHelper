@@ -833,6 +833,7 @@ entities.KoseiHelper/ShatterDashBlock.attributes.description.verticalSpeed=Wheth
 entities.KoseiHelper/ShatterDashBlock.attributes.description.tint=Whether the block should have a different color (supports transparency).
 entities.KoseiHelper/ShatterDashBlock.attributes.description.shatterAxis=Whether the shatter block should use the vertical speed as a requirement instead of the horizontal speed, or either of them.
 entities.KoseiHelper/ShatterDashBlock.attributes.description.depth=The depth at which the block will be rendered.
+entities.KoseiHelper/ShatterDashBlock.attributes.description.debrisReduction=Whether the debris spawned when broken should be lower than normal to improve performance.\n1 is the normal value, 2 is half of the debris, 3 is one third of the normal amount, and so on.\nValues above 99 will remove all debris.
 
 #Oshiro Doors
 entities.KoseiHelper/CustomOshiroDoor.placements.name.CustomOshiroDoorSprite= Custom Oshiro Door (Sprite)

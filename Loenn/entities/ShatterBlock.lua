@@ -35,7 +35,8 @@ function ShatterDashBlock.placements()
 			--verticalSpeed = false,
 			shatterAxis = "Horizontal",
 			depth = -12999,
-			tint = "FFFFFF"
+			tint = "FFFFFF",
+			debrisReduction = 1
         }
     }
 end
@@ -78,6 +79,10 @@ ShatterDashBlock.fieldInformation = function(entity)
 		}),
         editable = true
     }
+	orig.debrisReduction = {
+		minimumValue = 1,
+		fieldType = "integer"
+	}
 	return orig
 end
 
@@ -98,6 +103,7 @@ ShatterDashBlock.fieldOrder= {
 	"SpeedRequirement",
 	"tint",
 	"depth",
+	"debrisReduction",
 	"blendin",
 	"verticalSpeed",
 	"canDash",
