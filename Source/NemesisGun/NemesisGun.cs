@@ -1,7 +1,6 @@
 ﻿using Celeste.Mod.CelesteNet;
 using Celeste.Mod.CelesteNet.Client;
 using Celeste.Mod.CelesteNet.Client.Entities;
-using Celeste.Mod.KoseiHelper;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Monocle;
@@ -277,7 +276,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
 
 #pragma warning disable CL0004
         private void PlayerUpdated(On.Celeste.Player.orig_Update orig, Player self)
-            // TODO fix bug where the input is consumed and the bullet not spawned because Gunshot is called from a method that doesn't do anything while the Engine is frozen
+        // TODO fix bug where the input is consumed and the bullet not spawned because Gunshot is called from a method that doesn't do anything while the Engine is frozen
         {
             Session session = self.SceneAs<Level>().Session;
             isPlayerUnderwater = self.SwimUnderwaterCheck();

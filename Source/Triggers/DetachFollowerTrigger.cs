@@ -16,8 +16,7 @@ public class DetachFollowerTrigger : Trigger
     public TriggerMode triggerMode;
     public string easer;
 
-    public DetachFollowerTrigger(EntityData data, Vector2 offset)
-        : base(data, offset)
+    public DetachFollowerTrigger(EntityData data, Vector2 offset) : base(data, offset)
     {
         Vector2[] array = data.NodesOffset(offset);
         if (array.Length != 0)

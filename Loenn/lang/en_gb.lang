@@ -1582,3 +1582,14 @@ triggers.KoseiHelper/MagicInkTrigger.attributes.description.onlyOnce=Whether the
 triggers.KoseiHelper/MagicInkTrigger.attributes.description.flag=The trigger will only add/substract ink while the flag is true.\nLeave empty for no flag required.
 triggers.KoseiHelper/MagicInkTrigger.attributes.description.triggerMode=Whether the ink should be given when the player enters the trigger (big amounts) or while the player is inside (small amounts).
 triggers.KoseiHelper/MagicInkTrigger.attributes.description.inkAmount=The amount of ink that should be given or substracted (negative number).
+
+# AudioProgressToCounterSliderTrigger
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.placements.name.AudioProgressToCounterSliderTrigger=Audio Progress To Counter/Slider Trigger
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.placements.description.AudioProgressToCounterSliderTrigger=Translates the progression of a certain audio to a counter/slider.
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.onlyOnce=Whether the trigger should disappear after being used once.
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.flag=The trigger will only update the counter/slider while the flag is true.\nYou can invert the flag with the preffix "!".\nLeave empty for no flag required.
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.triggerMode=Whether the counter/slider should be updated when the player enters, exits or stays inside the trigger.
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.counterName=The name of the counter that should be updated accordingly.\n(You can leave this empty if you only want a slider)
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.sliderName=The name of the slider that should be updated accordingly.\n(You can leave this empty if you only want a counter)
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.audioEvent=A specific audio event.\nFor example: "event:/env/local/waterfall_big_in".\nYou don't need to fill this if you're using it for Music or Ambience.
+triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.audioType=Whether the audio should be the music or ambience that is currently playing, or a specific audio event.
