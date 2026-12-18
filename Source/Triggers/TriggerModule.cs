@@ -5,5 +5,6 @@ public enum TriggerMode
     OnEnter,
     OnLeave,
     OnCassetteBeat,
-    OnFlagEnabled
+    OnFlagEnabled,
+    OnInterval
 }

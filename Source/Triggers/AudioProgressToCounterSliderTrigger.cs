@@ -4,7 +4,6 @@ using FMOD.Studio;
 using Microsoft.Xna.Framework;
 using Monocle;
 using System;
-using System.Reflection;
 
 namespace Celeste.Mod.KoseiHelper.Entities;
 
@@ -77,7 +76,7 @@ public class AudioProgressToCounterSliderTrigger : Trigger
                 if (!string.IsNullOrEmpty(sliderName))
                     session.SetSlider(sliderName, GetTimelinePosition(Audio.currentAmbientEvent) / MillisecondReducer);
                 break;
-            case AudioType.Music: // Music
+            case AudioType.Music:
                 if (!string.IsNullOrEmpty(counterName))
                     session.SetCounter(counterName, GetTimelinePosition(Audio.currentMusicEvent) / MillisecondReducer);
                 if (!string.IsNullOrEmpty(sliderName))

@@ -1593,3 +1593,16 @@ triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.
 triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.sliderName=The name of the slider that should be updated accordingly.\n(You can leave this empty if you only want a counter)
 triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.audioEvent=A specific audio event.\nFor example: "event:/env/local/waterfall_big_in".\nYou don't need to fill this if you're using it for Music or Ambience.
 triggers.KoseiHelper/AudioProgressToCounterSliderTrigger.attributes.description.audioType=Whether the audio should be the music or ambience that is currently playing, or a specific audio event.
+
+# EditAudioTimelineTrigger
+triggers.KoseiHelper/EditAudioTimelineTrigger.placements.name.EditAudioTimelineTrigger=Edit Audio Timeline Trigger
+triggers.KoseiHelper/EditAudioTimelineTrigger.placements.description.EditAudioTimelineTrigger=Changes the progression of a certain audio to the specified time.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.onlyOnce=Whether the trigger should disappear after being used once.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.flag=The trigger will only update the progression of the track while the flag is true.\nYou can invert the flag with the preffix "!".\nLeave empty for no flag required.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.triggerMode=Whether the audio progression should be updated when the player enters, exits or stays inside the trigger.\nOnInterval will work regardless of the player, making the trigger some kind of controller (save and reopen to customize the interval).\nBe careful if you're using OnStay without a good reason (like single use + a flag) or your ears will suffer.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.audioEvent=A specific audio event.\nFor example: "event:/env/local/waterfall_big_in".\nYou don't need to fill this if you're using it for Music or Ambience.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.audioType=Whether the audio should be the music or ambience that is currently playing, or a specific audio event.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.timeline=The progression of the audio track that should be jumped to, in milliseconds.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.name.interval=Interval Duration
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.interval=How long your loop should last (how long until the audio jumps back to "timeline"), in milliseconds.
+triggers.KoseiHelper/EditAudioTimelineTrigger.attributes.description.pauseUpdate=Whether the audio should loop even while the game is paused.

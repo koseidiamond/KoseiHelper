@@ -49,6 +49,9 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
         private static Vector2 lastHeldDirection = Vector2.Zero;
         private static bool isPlayerUnderwater = false;
         private float lastGunRotation = 0f;
+        private bool bufferedShot;
+        private bool playerUpdateRan; // sob
+
 
         private static Vector2 GetEightDirectionalAim(KoseiHelperModuleSettings.NemesisSettings.GunDirections gunDirections)
         {
@@ -226,6 +229,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
         {
             On.Celeste.Player.Update += PlayerUpdated;
             On.Celeste.Player.Render += PlayerRendered;
+            On.Monocle.Engine.Update += EngineUpdated;
             Everest.Events.Level.OnLoadLevel += OnLoadLevel;
             if (Everest.Loader.DependencyLoaded(new EverestModuleMetadata { Name = "CelesteNet.Client", Version = new Version(2, 4, 2) }))
             {
@@ -257,6 +261,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
 
             On.Celeste.Player.Update -= PlayerUpdated;
             On.Celeste.Player.Render -= PlayerRendered;
+            On.Monocle.Engine.Update -= EngineUpdated;
             Everest.Events.Level.OnLoadLevel -= OnLoadLevel;
 
             if (celesteNetLoaded)
@@ -269,6 +274,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
         private void OnLoadLevel(Level level, Player.IntroTypes playerIntro, bool isFromLoader)
         {
             this.level = level;
+            bufferedShot = false;
             shotCooldown = 0;
             recoilCooldown = 0;
             GunInput.CursorPosition = new Vector2(1920 / 2, 1080 / 2);
@@ -276,8 +282,8 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
 
 #pragma warning disable CL0004
         private void PlayerUpdated(On.Celeste.Player.orig_Update orig, Player self)
-        // TODO fix bug where the input is consumed and the bullet not spawned because Gunshot is called from a method that doesn't do anything while the Engine is frozen
         {
+            playerUpdateRan = true;
             Session session = self.SceneAs<Level>().Session;
             isPlayerUnderwater = self.SwimUnderwaterCheck();
             if (self.SwimUnderwaterCheck() && Input.Aim.Value != Vector2.Zero)
@@ -296,8 +302,9 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
                     shotCooldown--;
                 if (recoilCooldown > 0)
                     recoilCooldown--;
-
-                if (self.Scene?.TimeActive > 0 && GunWasShot && (TalkComponent.PlayerOver == null || !Input.Talk.Pressed))
+                if (GunWasShot)
+                    bufferedShot = true;
+                if (Engine.FreezeTimer <= 0f && self.Scene?.TimeActive > 0 && bufferedShot && (TalkComponent.PlayerOver == null || !Input.Talk.Pressed))
                 {
                     if (shotCooldown <= 0 &&
                         (self.Dashes > 0 || KoseiHelperModule.Settings.GunSettings.dashBehavior != KoseiHelperModuleSettings.NemesisSettings.DashBehavior.ConsumesDash))
@@ -308,6 +315,7 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
                             Vector2 gunVector = GetGunVector(self, CursorPos, self.Facing);
 
                             Gunshot(self, gunVector);
+                            bufferedShot = false;
 
                             if (celesteNetLoaded)
                                 CelesteNetSendGunshot(self, gunVector);
@@ -374,6 +382,17 @@ namespace Celeste.Mod.KoseiHelper.NemesisGun
             }
             orig(self);
         }
+
+
+        private void EngineUpdated(On.Monocle.Engine.orig_Update orig, Engine self, GameTime gameTime)
+        {
+            playerUpdateRan = false;
+            orig(self, gameTime);
+            //copypasted thing so the damn buffer works because the player does NOT UPDATE while the game is frozen
+            if (!playerUpdateRan && Engine.FreezeTimer > 0f && level != null && (level.Session.GetFlag("EnableNemesisGun") || KoseiHelperModule.Settings.GunSettings.GunEnabled) && GunWasShot)
+                bufferedShot = true;
+        }
+
 
         private void PlayerRendered(On.Celeste.Player.orig_Render orig, Player self)
         {
